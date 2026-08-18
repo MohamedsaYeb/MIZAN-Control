@@ -1,66 +1,49 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 
 interface MizanLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showSubtitle?: boolean;
-  inverted?: boolean;
 }
 
-export default function MizanLogo({ size = 'md', showSubtitle = true, inverted = false }: MizanLogoProps) {
-  const iconSizes = {
-    sm: 'w-8 h-8',
-    md: 'w-10 h-10',
-    lg: 'w-13 h-13',
-    xl: 'w-16 h-16',
+export default function MizanLogo({ size = 'md', showSubtitle = true }: MizanLogoProps) {
+  const imgSizes = {
+    sm: { w: 32, h: 32, text: 'text-lg', badge: 'text-[9px]' },
+    md: { w: 44, h: 44, text: 'text-2xl', badge: 'text-[10px]' },
+    lg: { w: 56, h: 56, text: 'text-3xl', badge: 'text-xs' },
+    xl: { w: 72, h: 72, text: 'text-4xl', badge: 'text-xs' },
   };
 
-  const titleSizes = {
-    sm: 'text-base',
-    md: 'text-xl',
-    lg: 'text-2xl',
-    xl: 'text-3xl',
-  };
+  const config = imgSizes[size];
 
   return (
     <div className="flex items-center gap-3 select-none" id="mizan-brand-logo">
-      {/* Signature Mizan Icon: Home + Wi-Fi balanced scale */}
-      <div
-        className={`${iconSizes[size]} rounded-[18px] flex items-center justify-center transition-transform hover:scale-105 shrink-0 ${
-          inverted ? 'bg-[#151515] text-[#C8F24A]' : 'bg-[#C8F24A] text-[#151515]'
-        } shadow-[0_2px_8px_rgba(200,242,74,0.35)]`}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-3/5 h-3/5"
-        >
-          {/* Home roof & base */}
-          <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20v-9.5z" />
-          {/* Wi-Fi wave arches */}
-          <path d="M8.5 14.5a5 5 0 0 1 7 0" />
-          <path d="M10.5 17a2.5 2.5 0 0 1 3 0" />
-          <circle cx="12" cy="19" r="0.8" fill="currentColor" />
-        </svg>
+      {/* Official Mizan Logo - completely transparent without inner box or circle borders */}
+      <div className="relative shrink-0 flex items-center justify-center">
+        <Image
+          src="/logo.png"
+          alt="MIZAN Logo"
+          width={config.w}
+          height={config.h}
+          priority
+          className="object-contain"
+        />
       </div>
 
       <div className="flex flex-col text-right">
-        <div className="flex items-baseline gap-2">
-          <span className={`font-bold tracking-tight text-[#151515] ${titleSizes[size]}`}>
-            ميزان
+        <div className="flex items-center gap-2">
+          <span className={`font-black tracking-tight text-[#151515] font-sans ${config.text}`}>
+            MIZAN
           </span>
-          <span className="font-wordmark text-xs font-extrabold tracking-wider text-[#151515] uppercase bg-[#E7F5C8] px-2 py-0.5 rounded-full border border-[#C8F24A]">
-            Control
+          <span className={`font-mono font-black tracking-widest text-[#151515] uppercase bg-[#C8F24A] px-2.5 py-0.5 rounded-full ${config.badge}`}>
+            CONTROL
           </span>
         </div>
         {showSubtitle && (
-          <span className="text-[12px] text-[#777A72] font-medium leading-none mt-0.5">
-            لوحة إدارة الإنترنت المنزلي
+          <span className="text-xs text-[#777A72] font-semibold leading-none mt-1">
+            Home Internet & Bandwidth Management
           </span>
         )}
       </div>

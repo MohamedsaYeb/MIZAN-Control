@@ -1,12 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { MizanProvider, useMizan } from '@/context/MizanContext';
-import Sidebar from '@/components/layout/Sidebar';
-import Header from '@/components/layout/Header';
+import FloatingHeader from '@/components/layout/FloatingHeader';
+import FloatingBottomNav from '@/components/layout/FloatingBottomNav';
 import ToastContainer from '@/components/layout/ToastContainer';
 import EditQuotaModal from '@/components/modals/EditQuotaModal';
-import StateSimulatorBar from '@/components/modals/StateSimulatorBar';
 import SimulatedStateView from '@/components/common/SimulatedStateView';
 
 // Screen components
@@ -21,7 +20,6 @@ import SettingsScreen from '@/components/screens/SettingsScreen';
 
 function MainAppContent() {
   const { currentScreen, isLoggedIn, simulatedState } = useMizan();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // If not logged in or on login screen, show luxury Login
   if (!isLoggedIn || currentScreen === 'login') {
@@ -55,28 +53,17 @@ function MainAppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F7F2] text-[#151515] flex flex-col font-['IBM_Plex_Sans_Arabic',sans-serif]">
-      {/* Top State Simulator Bar for easy testing */}
-      <StateSimulatorBar />
+    <div className="min-h-screen bg-[#F6F7F2] text-[#151515] flex flex-col font-['IBM_Plex_Sans_Arabic',sans-serif] selection:bg-[#C8F24A] selection:text-[#151515]">
+      {/* Floating Pill Header Capsules */}
+      <FloatingHeader />
 
-      <div className="flex-1 flex overflow-hidden">
-        {/* RTL Sidebar */}
-        <Sidebar
-          mobileOpen={mobileMenuOpen}
-          onCloseMobile={() => setMobileMenuOpen(false)}
-        />
+      {/* Main Content Area (Spanning full width, smoothly scrolling underneath capsules and floating island) */}
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-28 sm:pb-32">
+        {renderActiveScreen()}
+      </main>
 
-        {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
-          {/* Header */}
-          <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />
-
-          {/* Page Content View */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-            {renderActiveScreen()}
-          </main>
-        </div>
-      </div>
+      {/* Floating Island Bottom Navigation Bar */}
+      <FloatingBottomNav />
 
       {/* Global Modals & Notifications */}
       <EditQuotaModal />

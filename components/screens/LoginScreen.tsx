@@ -80,7 +80,7 @@ export default function LoginScreen() {
                   placeholder="admin@mizan.home"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#F6F7F2] border border-[#E3E5DC] focus:border-[#151515] focus:bg-[#FFFDF8] rounded-[18px] pr-11 pl-4 py-3 text-sm font-medium text-[#151515] outline-none transition-all"
+                  className="w-full bg-[#F6F7F2] border border-[#E3E5DC] focus:border-[#151515] focus:bg-[#FFFDF8] rounded-full pr-11 pl-4 py-3 text-sm font-medium text-[#151515] outline-none transition-all"
                 />
               </div>
             </div>
@@ -104,7 +104,7 @@ export default function LoginScreen() {
                   placeholder="••••••••"
                   value={actualPass}
                   onChange={(e) => setActualPass(e.target.value)}
-                  className="w-full bg-[#F6F7F2] border border-[#E3E5DC] focus:border-[#151515] focus:bg-[#FFFDF8] rounded-[18px] pr-11 pl-4 py-3 text-sm font-medium text-[#151515] outline-none transition-all"
+                  className="w-full bg-[#F6F7F2] border border-[#E3E5DC] focus:border-[#151515] focus:bg-[#FFFDF8] rounded-full pr-11 pl-4 py-3 text-sm font-medium text-[#151515] outline-none transition-all"
                 />
               </div>
             </div>
@@ -127,7 +127,7 @@ export default function LoginScreen() {
               <button
                 type="button"
                 onClick={handleFillDemo}
-                className="text-xs font-bold text-[#151515] bg-[#E7F5C8] hover:bg-[#C8F24A] px-2.5 py-1 rounded-full border border-[#C8F24A] transition-colors"
+                className="text-xs font-bold text-[#151515] bg-[#E7F5C8] hover:bg-[#C8F24A] px-3 py-1 rounded-full border border-[#C8F24A] transition-colors whitespace-nowrap"
                 title="تعبئة بيانات المسؤول التجريبية"
               >
                 تعبئة تلقائية
@@ -139,7 +139,7 @@ export default function LoginScreen() {
               id="login-submit-btn"
               type="submit"
               disabled={isLoading}
-              className="w-full mt-3 py-3.5 px-6 rounded-[18px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-sm transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-70"
+              className="w-full mt-3 py-3 px-6 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-sm transition-all shadow-xs flex items-center justify-center gap-2 disabled:opacity-70 whitespace-nowrap"
             >
               {isLoading ? (
                 <span>جاري تسجيل الدخول...</span>

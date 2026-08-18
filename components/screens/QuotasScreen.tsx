@@ -44,7 +44,7 @@ export default function QuotasScreen() {
         <button
           id="quotas-main-edit-btn"
           onClick={() => openEditQuotaModal('household')}
-          className="px-5 py-3 rounded-[18px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-xs self-start"
+          className="px-5 py-2.5 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xs self-start whitespace-nowrap"
         >
           <SlidersHorizontal className="w-4 h-4" />
           <span>تعديل الحصة العامة</span>
@@ -238,7 +238,7 @@ export default function QuotasScreen() {
                 <div className="flex items-center gap-2 pt-2 border-t border-[#E3E5DC]/80">
                   <button
                     onClick={() => openEditQuotaModal('device', device)}
-                    className="flex-1 py-2 px-3 rounded-[14px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs transition-colors flex items-center justify-center gap-1"
+                    className="flex-1 py-2 px-3.5 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <SlidersHorizontal className="w-3 h-3" />
                     <span>تعديل الحصة</span>
@@ -246,7 +246,7 @@ export default function QuotasScreen() {
 
                   <button
                     onClick={() => navigateToDevice(device.id)}
-                    className="p-2 rounded-[14px] bg-[#FFFDF8] border border-[#E3E5DC] text-[#151515] hover:bg-[#E3E5DC] transition-colors"
+                    className="p-2 rounded-full bg-[#FFFDF8] border border-[#E3E5DC] text-[#151515] hover:bg-[#E3E5DC] transition-colors shrink-0"
                     title="تفاصيل الجهاز"
                   >
                     <ChevronLeft className="w-4 h-4" />

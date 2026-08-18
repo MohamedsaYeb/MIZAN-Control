@@ -164,7 +164,7 @@ export default function SettingsScreen() {
               <input
                 type="text"
                 defaultValue={adminName}
-                className="w-full bg-[#F6F7F2] border border-[#E3E5DC] focus:border-[#151515] rounded-[18px] px-4 py-3 text-sm font-bold text-[#151515] outline-none"
+                className="w-full bg-[#F6F7F2] border border-[#E3E5DC] focus:border-[#151515] rounded-full px-4 py-2.5 text-sm font-bold text-[#151515] outline-none"
               />
             </div>
 
@@ -173,28 +173,30 @@ export default function SettingsScreen() {
               <input
                 type="email"
                 defaultValue="admin@mizan.home"
-                className="w-full bg-[#F6F7F2] border border-[#E3E5DC] focus:border-[#151515] rounded-[18px] px-4 py-3 text-sm font-bold text-[#151515] outline-none"
+                className="w-full bg-[#F6F7F2] border border-[#E3E5DC] focus:border-[#151515] rounded-full px-4 py-2.5 text-sm font-bold text-[#151515] outline-none"
               />
             </div>
           </div>
         </div>
 
-        {/* Submit Actions */}
-        <div className="flex items-center justify-between pt-2">
+        {/* Submit Actions - Pill-shaped capsules & horizontal text */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
           <button
+            id="save-all-settings-btn"
             type="submit"
-            className="py-3.5 px-8 rounded-[18px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-sm flex items-center gap-2 transition-all shadow-xs"
+            className="py-3 px-7 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xs whitespace-nowrap"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 shrink-0" />
             <span>حفظ جميع التعديلات</span>
           </button>
 
           <button
+            id="resync-router-settings-btn"
             type="button"
             onClick={refreshData}
-            className="py-3 px-5 rounded-[18px] bg-[#F6F7F2] border border-[#E3E5DC] text-[#777A72] hover:text-[#151515] hover:bg-[#E3E5DC] font-bold text-xs flex items-center gap-2 transition-colors"
+            className="py-2.5 px-5 rounded-full bg-[#F6F7F2] border border-[#E3E5DC] text-[#777A72] hover:text-[#151515] hover:bg-[#E3E5DC] font-bold text-xs flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             <span>إعادة المزامنة مع الراوتر</span>
           </button>
         </div>

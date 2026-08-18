@@ -287,24 +287,24 @@ export default function DevicesScreen() {
                   </div>
                 </div>
 
-                {/* Card Action Buttons (Clear & Large) */}
-                <div className="pt-2 border-t border-[#E3E5DC] flex items-center gap-2">
+                {/* Card Action Buttons (Pill Shaped & Clear) */}
+                <div className="pt-2.5 border-t border-[#E3E5DC] flex items-center gap-2">
                   <button
                     id={`open-details-btn-${device.id}`}
                     onClick={() => navigateToDevice(device.id)}
-                    className="flex-1 py-3 px-4 rounded-[18px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs transition-all flex items-center justify-center gap-1.5 shadow-2xs"
+                    className="flex-1 py-2.5 px-4 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs transition-all flex items-center justify-center gap-1.5 shadow-2xs whitespace-nowrap"
                   >
-                    <span>عرض تفاصيل الجهاز</span>
-                    <ChevronLeft className="w-4 h-4" />
+                    <span>عرض التفاصيل</span>
+                    <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
 
                   <button
                     id={`quick-quota-btn-${device.id}`}
                     onClick={() => openEditQuotaModal('device', device)}
-                    className="p-3 rounded-[18px] bg-[#F6F7F2] border border-[#E3E5DC] hover:bg-[#E3E5DC] text-[#151515] transition-colors"
+                    className="p-2.5 rounded-full bg-[#F6F7F2] border border-[#E3E5DC] hover:bg-[#E3E5DC] text-[#151515] transition-colors shrink-0"
                     title="تعديل الحصة"
                   >
-                    <SlidersHorizontal className="w-4 h-4" />
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
                   </button>
 
                   <button
@@ -316,14 +316,14 @@ export default function DevicesScreen() {
                         toggleDevicePause(device.id);
                       }
                     }}
-                    className={`p-3 rounded-[18px] border transition-colors ${
+                    className={`p-2.5 rounded-full border transition-colors shrink-0 ${
                       device.isPaused
                         ? 'bg-[#E7F5C8] border-[#C8F24A] text-[#151515]'
                         : 'bg-[#F7D9D2] border-[#E0564C] text-[#C0392B]'
                     }`}
                     title={device.isPaused ? 'استئناف الاتصال' : 'إيقاف مؤقت'}
                   >
-                    {device.isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                    {device.isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               </div>
@@ -404,7 +404,7 @@ export default function DevicesScreen() {
                           <button
                             id={`table-details-btn-${device.id}`}
                             onClick={() => navigateToDevice(device.id)}
-                            className="px-3.5 py-1.5 rounded-[12px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs transition-colors"
+                            className="px-4 py-1.5 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs transition-colors whitespace-nowrap"
                           >
                             عرض التفاصيل
                           </button>

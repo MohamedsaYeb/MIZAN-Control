@@ -167,20 +167,20 @@ export default function DeviceDetailScreen() {
         </div>
 
         {/* Regular Admin Actions Bar (Non-destructive) */}
-        <div className="pt-4 border-t border-[#E3E5DC] flex flex-wrap items-center gap-3">
+        <div className="pt-4 border-t border-[#E3E5DC] flex flex-wrap items-center gap-2.5">
           <button
             id="detail-edit-quota-btn"
             onClick={() => openEditQuotaModal('device', device)}
-            className="py-3 px-5 rounded-[18px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs flex items-center gap-2 transition-all shadow-xs"
+            className="py-2.5 px-5 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs whitespace-nowrap"
           >
-            <SlidersHorizontal className="w-4 h-4" />
+            <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>تعديل حصة الجهاز</span>
           </button>
 
           <button
             id="detail-toggle-pause-btn"
             onClick={() => toggleDevicePause(device.id)}
-            className={`py-3 px-5 rounded-[18px] border font-bold text-xs flex items-center gap-2 transition-all ${
+            className={`py-2.5 px-5 rounded-full border font-bold text-xs flex items-center justify-center gap-2 transition-all whitespace-nowrap ${
               device.isPaused
                 ? 'bg-[#E7F5C8] border-[#C8F24A] text-[#151515] hover:bg-[#C8F24A]'
                 : 'bg-[#FFFDF8] border-[#E3E5DC] text-[#151515] hover:bg-[#F6F7F2]'
@@ -188,12 +188,12 @@ export default function DeviceDetailScreen() {
           >
             {device.isPaused ? (
               <>
-                <Play className="w-4 h-4 text-[#151515]" />
+                <Play className="w-3.5 h-3.5 text-[#151515]" />
                 <span>استئناف تدفق الإنترنت</span>
               </>
             ) : (
               <>
-                <Pause className="w-4 h-4 text-[#777A72]" />
+                <Pause className="w-3.5 h-3.5 text-[#777A72]" />
                 <span>إيقاف الاتصال مؤقتاً</span>
               </>
             )}
@@ -203,9 +203,9 @@ export default function DeviceDetailScreen() {
             <button
               id="detail-unblock-btn"
               onClick={() => unblockDevice(device.id)}
-              className="py-3 px-5 rounded-[18px] bg-[#C8F24A] text-[#151515] hover:bg-[#151515] hover:text-[#C8F24A] font-bold text-xs flex items-center gap-2 transition-all shadow-xs"
+              className="py-2.5 px-5 rounded-full bg-[#C8F24A] text-[#151515] hover:bg-[#151515] hover:text-[#C8F24A] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs whitespace-nowrap"
             >
-              <CheckCircle2 className="w-4 h-4" />
+              <CheckCircle2 className="w-3.5 h-3.5" />
               <span>إلغاء الحظر وتمديد الحصة</span>
             </button>
           )}
@@ -441,9 +441,9 @@ export default function DeviceDetailScreen() {
                 blockDevice(device.id);
               }
             }}
-            className="py-3 px-5 rounded-[18px] bg-[#F7D9D2] border border-[#E0564C] hover:bg-[#E0564C] hover:text-[#FFFDF8] text-[#C0392B] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+            className="py-2.5 px-5 rounded-full bg-[#F7D9D2] border border-[#E0564C] hover:bg-[#E0564C] hover:text-[#FFFDF8] text-[#C0392B] font-bold text-xs flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
           >
-            <ShieldAlert className="w-4 h-4" />
+            <ShieldAlert className="w-3.5 h-3.5" />
             <span>{device.status === 'blocked' ? 'إلغاء حظر الجهاز' : 'حظر الجهاز من شبكة المنزل بالكامل'}</span>
           </button>
 
@@ -452,23 +452,23 @@ export default function DeviceDetailScreen() {
             <button
               id="danger-remove-btn"
               onClick={() => setConfirmRemoveOpen(true)}
-              className="py-3 px-5 rounded-[18px] bg-[#F6F7F2] border border-[#E3E5DC] hover:border-[#E0564C] hover:text-[#C0392B] text-[#777A72] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+              className="py-2.5 px-5 rounded-full bg-[#F6F7F2] border border-[#E3E5DC] hover:border-[#E0564C] hover:text-[#C0392B] text-[#777A72] font-bold text-xs flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
             >
-              <Trash2 className="w-4 h-4" />
+              <Trash2 className="w-3.5 h-3.5" />
               <span>إزالة الجهاز من القائمة</span>
             </button>
           ) : (
             <div className="flex items-center gap-2 animate-in fade-in">
-              <span className="text-xs font-bold text-[#C0392B]">تأكيد حذف الجهاز؟</span>
+              <span className="text-xs font-bold text-[#C0392B] whitespace-nowrap">تأكيد حذف الجهاز؟</span>
               <button
                 onClick={() => removeDevice(device.id)}
-                className="px-4 py-2 bg-[#E0564C] text-white rounded-[14px] text-xs font-bold hover:bg-[#C0392B] transition-colors"
+                className="px-4 py-2 bg-[#E0564C] text-white rounded-full text-xs font-bold hover:bg-[#C0392B] transition-colors whitespace-nowrap"
               >
                 نعم، احذف
               </button>
               <button
                 onClick={() => setConfirmRemoveOpen(false)}
-                className="px-3 py-2 bg-[#F6F7F2] text-[#151515] rounded-[14px] text-xs font-bold border border-[#E3E5DC]"
+                className="px-3.5 py-2 bg-[#F6F7F2] text-[#151515] rounded-full text-xs font-bold border border-[#E3E5DC] whitespace-nowrap"
               >
                 تراجع
               </button>

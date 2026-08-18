@@ -236,7 +236,7 @@ export default function OverviewScreen() {
               <button
                 id="hero-edit-quota-btn"
                 onClick={() => openEditQuotaModal('household')}
-                className="py-3 px-6 rounded-[18px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-xs"
+                className="py-2.5 px-6 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xs whitespace-nowrap"
               >
                 <SlidersHorizontal className="w-4 h-4" />
                 <span>تعديل الحصة المنزلية ومستويات التنبيه</span>
@@ -438,7 +438,7 @@ export default function OverviewScreen() {
 
           <button 
             onClick={() => setCurrentScreen('analytics')}
-            className="w-full py-2.5 rounded-[16px] bg-[#F6F7F2] hover:bg-[#E3E5DC] text-[#151515] font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-full bg-[#F6F7F2] hover:bg-[#E3E5DC] text-[#151515] font-bold text-xs transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
             <span>عرض تفاصيل التطبيقات الكاملة</span>
             <ChevronLeft className="w-3.5 h-3.5" />

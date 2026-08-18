@@ -9,15 +9,10 @@ import {
   Info, 
   CheckCheck, 
   Trash2, 
-  ChevronLeft,
-  Sparkles,
-  WifiOff,
-  RotateCw,
-  Smartphone,
-  Lock
+  ChevronLeft
 } from 'lucide-react';
 import { useMizan } from '@/context/MizanContext';
-import { AlertSeverity, SimulatedSystemState } from '@/types/mizan';
+import { AlertSeverity } from '@/types/mizan';
 
 export default function NotificationsScreen() {
   const { 
@@ -25,9 +20,7 @@ export default function NotificationsScreen() {
     markNotificationAsRead, 
     markAllNotificationsAsRead, 
     clearNotifications,
-    navigateToDevice,
-    simulatedState,
-    setSimulatedState
+    navigateToDevice
   } = useMizan();
 
   const [filterSeverity, setFilterSeverity] = useState<'all' | 'warning' | 'danger' | 'info' | 'success'>('all');
@@ -199,42 +192,6 @@ export default function NotificationsScreen() {
             </div>
           ))
         )}
-      </div>
-
-      {/* Interactive System States Gallery (Required for project verification) */}
-      <div className="bg-[#FFFDF8] border border-[#E3E5DC] rounded-[28px] p-6 sm:p-8 space-y-5 shadow-2xs">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#151515]">
-            <Sparkles className="w-4.5 h-4.5 text-[#151515]" />
-            <span>معاينة حالات النظام المطلوبة (System States Sandbox)</span>
-          </div>
-          <p className="text-xs text-[#777A72]">
-            جرّب المعاينة البصرية للشاشات الخاصة بحالات النظام المتوافقة مع معايير Mizan:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {[
-            { id: 'loading', label: 'تحميل البيانات', icon: <RotateCw className="w-4 h-4" /> },
-            { id: 'empty', label: 'عدم وجود أجهزة', icon: <Smartphone className="w-4 h-4" /> },
-            { id: 'disconnected', label: 'انقطاع الاتصال', icon: <WifiOff className="w-4 h-4" /> },
-            { id: 'sync_error', label: 'خطأ في المزامنة', icon: <AlertCircle className="w-4 h-4" /> },
-            { id: 'unauthorized', label: 'عدم وجود صلاحيات', icon: <Lock className="w-4 h-4" /> },
-          ].map((st) => (
-            <button
-              key={st.id}
-              onClick={() => setSimulatedState(st.id as SimulatedSystemState)}
-              className="p-4 rounded-[20px] bg-[#F6F7F2] border border-[#E3E5DC] hover:border-[#151515] hover:bg-[#FFFDF8] text-right space-y-2 transition-all flex flex-col justify-between"
-            >
-              <div className="w-8 h-8 rounded-[12px] bg-[#FFFDF8] border border-[#E3E5DC] flex items-center justify-center text-[#151515]">
-                {st.icon}
-              </div>
-              <span className="text-xs font-bold text-[#151515] block">
-                {st.label}
-              </span>
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );

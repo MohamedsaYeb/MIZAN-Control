@@ -61,7 +61,7 @@ export default function AnalyticsScreen() {
 
         <button
           onClick={handleExport}
-          className="px-5 py-2.5 rounded-[18px] bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs flex items-center gap-2 transition-all shadow-xs self-start"
+          className="px-5 py-2.5 rounded-full bg-[#151515] text-[#FFFDF8] hover:bg-[#C8F24A] hover:text-[#151515] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs self-start whitespace-nowrap"
         >
           <Download className="w-4 h-4" />
           <span>تصدير التقرير الشهري</span>
